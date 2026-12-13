@@ -10,7 +10,7 @@ import {
 } from '#lib/server/queries/reports';
 import { activeAssignees } from '#lib/server/queries/tasks';
 import { recordAudit } from '#lib/server/audit';
-import type { ReportType } from '#lib/types';
+import { REPORT_TYPES, type ReportType } from '#lib/types';
 import { todayWib } from '#lib/utils/date';
 
 export const load = async ({ locals, url }) => {
@@ -34,10 +34,17 @@ export const actions = {
 		const user = requireUser(locals, url);
 		const data = await request.formData();
 
-		const type = String(data.get('type') ?? 'WEEKLY') as ReportType;
-		const targetUserId = String(data.get('targetUserId') ?? '') || null;
-		const notes = String(data.get('notes') ?? '');
-		const referenceDate = String(data.get('referenceDate') ?? '') || todayWib();
+		const rawType = String(data.get('type') ?? 'WEEKLY');
+		if (!(REPORT_TYPES as readonly string[]).includes(rawType)) {
+			return fail(400, { error: 'Tipe laporan tidak valid.' });
+		}
+		const type = rawType as ReportType;
+		const targetUserId = String(data.get('targetUserId') ?? '').trim() || null;
+		const notes = String(data.get('notes') ?? '').slice(0, 2000);
+		const referenceDate = String(data.get('referenceDate') ?? '').trim() || todayWib();
+		if (!/^\d{4}-\d{2}-\d{2}$/.test(referenceDate)) {
+			return fail(400, { error: 'Format tanggal referensi tidak valid.' });
+		}
 
 		const { start, end } = resolvePeriod(type, referenceDate);
 

@@ -1,4 +1,4 @@
-import { json } from '@sveltejs/kit';
+import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { db } from '#lib/server/db/client';
 import { users } from '#lib/server/db/schema';
@@ -7,7 +7,10 @@ import { putAsset, listAssets, deleteAsset, DEFAULT_BUCKET } from '#lib/server/s
 import { callHelloFunction } from '#lib/server/functions/client';
 import { sealTasksLiveQuery, getRealtimeConfig } from '#lib/server/realtime/client';
 
-export const GET: RequestHandler = async () => {
+export const GET: RequestHandler = async ({ locals }) => {
+	if (!locals.user || locals.user.role !== 'OWNER') {
+		error(403, 'Hanya Owner yang dapat mengakses status sistem.');
+	}
 	const results: Record<string, any> = {};
 
 	// 1. Test Postgres

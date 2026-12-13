@@ -13,6 +13,10 @@ export type UserFilters = {
 	perPage?: number;
 };
 
+function escapeLike(value: string): string {
+	return value.replace(/[\\%_]/g, (char) => `\\${char}`);
+}
+
 export async function listUsers(filters: UserFilters = {}) {
 	const page = Math.max(1, filters.page ?? 1);
 	const perPage = Math.max(1, filters.perPage ?? 10);
@@ -20,7 +24,7 @@ export async function listUsers(filters: UserFilters = {}) {
 	const conditions: (SQL | undefined)[] = [];
 
 	if (filters.q) {
-		const pattern = `%${filters.q.toLowerCase()}%`;
+		const pattern = `%${escapeLike(filters.q.toLowerCase())}%`;
 		conditions.push(or(like(users.name, pattern), like(users.email, pattern)) as SQL);
 	}
 

@@ -1,3 +1,4 @@
+import { dev } from '$app/env';
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { createSession, setSessionCookie, SESSION_COOKIE, hashToken } from '#lib/server/auth/session';
@@ -41,7 +42,7 @@ export const POST: RequestHandler = async ({ request, locals, cookies, getClient
 		path: '/',
 		httpOnly: true,
 		sameSite: 'lax',
-		secure: false, // ponytail: match SESSION_COOKIE secure setting; upgrade when ORIGIN is set
+		secure: !dev,
 		maxAge: 60 * 60 * 4 // 4 hours max impersonation
 	});
 

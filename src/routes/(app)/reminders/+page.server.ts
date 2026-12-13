@@ -10,7 +10,7 @@ import {
 	toggleReminderStatus,
 	updateManualReminder
 } from '#lib/server/queries/reminders';
-import { listTasks } from '#lib/server/queries/tasks';
+import { getTaskForUser, listTasks } from '#lib/server/queries/tasks';
 import { recordAudit } from '#lib/server/audit';
 import { z } from 'zod';
 
@@ -66,11 +66,19 @@ export const actions = {
 			return fail(400, { values: raw, error: 'Waktu pengingat tidak valid' });
 		}
 
+		const taskId = parsed.data.taskId?.trim() || null;
+		if (taskId) {
+			const accessibleTask = await getTaskForUser(taskId, user);
+			if (!accessibleTask) {
+				return fail(403, { values: raw, error: 'Tugas tidak ditemukan atau bukan dalam akses Anda.' });
+			}
+		}
+
 		const reminderId = await createManualReminder(user.id, {
 			title: parsed.data.title,
 			note: parsed.data.note,
 			remindAt: utcDate.toISOString(),
-			taskId: parsed.data.taskId || null
+			taskId
 		});
 
 		await recordAudit({
@@ -113,11 +121,19 @@ export const actions = {
 			return fail(400, { values: raw, error: 'Waktu pengingat tidak valid' });
 		}
 
+		const taskId = parsed.data.taskId?.trim() || null;
+		if (taskId) {
+			const accessibleTask = await getTaskForUser(taskId, user);
+			if (!accessibleTask) {
+				return fail(403, { values: raw, error: 'Tugas tidak ditemukan atau bukan dalam akses Anda.' });
+			}
+		}
+
 		await updateManualReminder(id, user.id, {
 			title: parsed.data.title,
 			note: parsed.data.note,
 			remindAt: utcDate.toISOString(),
-			taskId: parsed.data.taskId || null
+			taskId
 		});
 
 		await recordAudit({
@@ -220,7 +236,11 @@ export const actions = {
 				}
 			})
 			.filter(Boolean);
-		const status = String(data.get('status') ?? 'DONE') as 'PENDING' | 'DONE';
+		const rawStatus = String(data.get('status') ?? 'DONE');
+		if (rawStatus !== 'PENDING' && rawStatus !== 'DONE') {
+			return fail(400, { error: 'Status pengingat tidak valid.' });
+		}
+		const status = rawStatus;
 
 		if (ids.length === 0) return fail(400, { error: 'Tidak ada pengingat yang dipilih' });
 
