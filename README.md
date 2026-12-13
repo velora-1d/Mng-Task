@@ -177,13 +177,19 @@ The application is preconfigured with `@sveltejs/adapter-cloudflare` and `wrangl
 npx wrangler deploy
 ```
 
-Make sure the following environment secret is configured in your Cloudflare dashboard:
-- `DATABASE_URL`: Connection string to your Neon serverless Postgres instance.
+- `SESSION_COOKIE_NAME` & `SESSION_TTL_DAYS`: Konfigurasi cookie sesi.
+- `DATABASE_URL`: Connection string ke Neon serverless Postgres (konfigurasikan via `wrangler secret put DATABASE_URL` atau Cloudflare Dashboard, jangan simpan di `wrangler.jsonc`).
+- `NEON_REALTIME_SECRET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`: Konfigurasikan sebagai Cloudflare Worker Secrets jika fitur opsional digunakan.
 
 ---
 
-## 🛡️ License
+## 🛡️ License & Support
 
-This project is licensed under the MIT License — see the LICENSE file for details.
+This is commercial software owned by **Velora ID** (*Your Digital Solution Partner*). See [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) for license terms and [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for open-source attributions.
 
-Developed with precision by **Velora Digital** & **Pak Hakim**.
+- **Brand:** Velora ID — Your Digital Solution Partner
+- **Website:** [https://ve-lora.my.id](https://ve-lora.my.id)
+- **GitHub:** [velora-1d](https://github.com/velora-1d)
+- **Email:** velora648@gmail.com
+- **WhatsApp:** 085117776596
+- **Location:** Bandung, Indonesia
