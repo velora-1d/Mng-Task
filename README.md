@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/velora-logo.jpg" alt="Velora ID" width="180" />
+</p>
+
 # Velora TaskFlow
 
 Manajemen tugas dan tim dengan daftar tugas, papan Kanban, penjadwalan, pengingat, serta laporan beban kerja.
