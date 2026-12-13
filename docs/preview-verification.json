@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Jakarta",
+  "product": "Velora-TaskFlow",
+  "scope": "unauthenticated local preview only",
+  "http": {
+    "route": "/login",
+    "status": 200
+  },
+  "page_errors": [],
+  "assets": {
+    "ui-preview.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "74f7434347ca2d5fd5dded44e107ac30ff3b3e23922dad4ab0d375f506015ed6"
+    },
+    "stack-diagram.png": {
+      "width": 2000,
+      "height": 1080,
+      "sha256": "9ce6ae87d79aa1a087aff7387fd2938910d9433685335a3cc607728f6899b0c4"
+    }
+  },
+  "checks": [],
+  "source_commit": "d552cb1b49ceefd6eba3159d2423f8b6303bc780"
+}
