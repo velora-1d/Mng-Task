@@ -1,31 +1,67 @@
 {
-  "date": "2026-12-13",
-  "timezone": "Asia/Jakarta",
+  "date": "2026-12-14",
   "product": "Velora-TaskFlow",
-  "scope": "unauthenticated local preview only",
-  "http": {
-    "route": "/login",
-    "status": 200
+  "scope": "local main-feature documentation preview",
+  "status": "CAPTURED",
+  "source_commit": "a365c8ba4e24278597d4fb12c78a0ceddd89b44e",
+  "browser": "Chromium via Playwright",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
   },
-  "page_errors": [],
-  "assets": {
-    "ui-preview.png": {
-      "width": 1440,
+  "screens": [
+    {
+      "route": "/dashboard",
+      "file": "overview.png",
+      "status": 200,
+      "width": 1600,
       "height": 1000,
-      "sha256": "74f7434347ca2d5fd5dded44e107ac30ff3b3e23922dad4ab0d375f506015ed6"
+      "sha256": "46e4802245bff7f5b9046f0716513ae1b53f3e6eec285dc0e2ee81601680546f"
     },
-    "stack-diagram.png": {
-      "width": 2000,
-      "height": 1080,
-      "sha256": "9ce6ae87d79aa1a087aff7387fd2938910d9433685335a3cc607728f6899b0c4"
+    {
+      "route": "/tasks?view=kanban",
+      "file": "feature-main.png",
+      "status": 200,
+      "width": 1600,
+      "height": 1000,
+      "sha256": "78568473127cc8ea7e94e0c9866a6a26da5afba3b427c18d0281952473133400"
+    },
+    {
+      "route": "/users",
+      "file": "feature-result.png",
+      "status": 200,
+      "width": 1600,
+      "height": 1000,
+      "sha256": "41c397d7ca990154f0f076b9dc6711100df37dbe714b94e5b2e810800be5afa2"
     }
-  },
-  "checks": [],
-  "source_commit": "d552cb1b49ceefd6eba3159d2423f8b6303bc780",
-  "brand_logo": {
-    "path": "docs/assets/velora-logo.jpg",
-    "mime_type": "image/jpeg",
-    "sha256": "6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db",
-    "source": "Owner-provided logo 1 velora.jpg; copied unchanged"
+  ],
+  "page_errors": [],
+  "authentication": "regular login form",
+  "database": "isolated local sandbox; no production data",
+  "limitations": [
+    "Historical migrations omit scheduling columns; the sandbox was aligned with the declared schema. Report generation was attempted and failed with SQL syntax near $1T23. The third preview uses the real user-management screen; reports are not verified."
+  ],
+  "qa_status_revalidated": false,
+  "production_integrations_verified": false,
+  "visual_review": "contact-sheet inspection; no screenshot retouching",
+  "previous_preview": {
+    "date": "2026-12-13",
+    "scope": "unauthenticated local preview only",
+    "http": {
+      "route": "/login",
+      "status": 200
+    },
+    "assets": {
+      "ui-preview.png": {
+        "width": 1440,
+        "height": 1000,
+        "sha256": "74f7434347ca2d5fd5dded44e107ac30ff3b3e23922dad4ab0d375f506015ed6"
+      },
+      "stack-diagram.png": {
+        "width": 2000,
+        "height": 1080,
+        "sha256": "9ce6ae87d79aa1a087aff7387fd2938910d9433685335a3cc607728f6899b0c4"
+      }
+    }
   }
 }

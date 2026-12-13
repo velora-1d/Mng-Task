@@ -2,61 +2,92 @@
   <img src="docs/assets/velora-logo.jpg" alt="Velora ID" width="180" />
 </p>
 
+[Bahasa Indonesia](README.md) | [English](README.en.md)
+
 # Velora TaskFlow
 
-Manajemen tugas dan tim dengan daftar tugas, papan Kanban, penjadwalan, pengingat, serta laporan beban kerja.
+## Ringkasan
 
-## Preview aplikasi dan stack
+Mengelola pekerjaan tim, penanggung jawab, tenggat, dan progres dalam satu aplikasi.
 
-Tampilan `/login` diambil dari aplikasi lokal pada 13 Desember 2026, tanpa login atau data operasional. Integrasi eksternal dan alur setelah login belum diuji pada preview ini.
-
-![Preview Velora TaskFlow](docs/assets/ui-preview.png)
-
-### Stack diagram
-
-![Stack Velora TaskFlow](docs/assets/stack-diagram.png)
-
-Diagram menunjukkan dependensi yang dideklarasikan di `package.json`. Garis putus-putus menunjukkan hubungan dependensi, bukan bukti panggilan runtime atau deployment.
-
-| Komponen | Versi/rentang pada manifest |
-|---|---|
-| Svelte | `^5.57.3` |
-| SvelteKit | `^3.1.1` |
-| Drizzle ORM | `^0.45.4` |
-| Tailwind CSS | `^4.3.3` |
-| Vite | `^8.3.5` |
-
-Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-TaskFlow`; nama remote GitHub pada panduan clone mengikuti repositori asal.
+Velora ID, Your Digital Solution Partner. Bandung, Indonesia.
 
 ## Fitur
 
-- Peran Owner dan User, registrasi, login, dan pengelolaan sesi.
-- Tugas dengan status TODO, IN_PROGRESS, DONE, prioritas, penanggung jawab, waktu mulai, dan tenggat.
-- Tampilan tabel dan Kanban, filter, pencarian, serta ekspor CSV.
-- Dashboard, pengingat, laporan, pengelolaan pengguna, dan pengaturan profil.
+- Dashboard dan ringkasan progres tim
 
-## System requirements
+- Daftar tugas, papan Kanban, prioritas, dan penjadwalan
 
-Node.js dan npm yang kompatibel dengan dependensi terkunci. Lingkungan preview dokumentasi menggunakan Node.js 26.15.0. Siapkan database PostgreSQL/Neon terpisah untuk migrasi dan pengujian fitur yang memakai data.
+- Pengingat, laporan, dan ekspor CSV
 
-## Instalasi dan environment
+- Peran Owner/User dan pengelolaan sesi
+
+## Tampilan aplikasi
+
+Screenshot berikut berasal dari aplikasi berjalan dengan data demo lokal atau konten contoh bawaan repo. Gambar ini tidak membuktikan integrasi pembayaran, pesan, AI, atau layanan produksi telah diuji.
+
+### Dashboard / beranda
+
+![Velora TaskFlow: Dashboard / beranda](docs/assets/overview.png)
+
+### Fitur utama
+
+![Velora TaskFlow: Fitur utama](docs/assets/feature-main.png)
+
+### Hasil / pengelolaan data
+
+![Velora TaskFlow: Hasil / pengelolaan data](docs/assets/feature-result.png)
+
+[Catatan verifikasi](docs/VERIFICATION.md) · [Sumber aset](docs/ASSET-SOURCES.md)
+
+## Tech stack
+
+![Velora TaskFlow: stack](docs/assets/stack-diagram.png)
+
+| Komponen | Versi/rentang manifest |
+|---|---|
+| `svelte` | `^5.57.3` |
+| `@sveltejs/kit` | `^3.1.1` |
+| `typescript` | `^6.0.3` |
+| `tailwindcss` | `^4.3.3` |
+| `vite` | `^8.3.5` |
+| `drizzle-orm` | `^0.45.4` |
+| `@neondatabase/serverless` | `^1.2.0` |
+
+## Persyaratan sistem
+
+Gunakan Node.js dan package manager yang kompatibel dengan package.json serta lockfile. Lingkungan preview lokal memakai Node.js 26.15.0; kegagalan dependency tetap dicatat, bukan dianggap jaminan kompatibilitas.
+
+- Database development/testing terpisah dan penyimpanan lokal; konfigurasi layanan eksternal hanya untuk fitur yang dipakai.
+
+## Instalasi
 
 ```bash
 npm ci
 cp .env.example .env
 ```
 
-Isi `DATABASE_URL`, `SESSION_COOKIE_NAME`, dan `SESSION_TTL_DAYS` sesuai `.env.example`. Simpan kredensial hanya pada environment lokal atau secret hosting.
+## Environment
 
-## Database setup
+Tinjau seluruh .env.example sebelum menjalankan aplikasi. Jangan simpan kredensial di Git dan gunakan database pengujian khusus. Pengaturan utama mencakup:
 
-Tinjau konfigurasi dan migrasi di `drizzle/`, lalu jalankan pada database pengujian kosong:
+- `DATABASE_URL`
+
+- `SESSION_COOKIE_NAME`
+
+- `SESSION_TTL_DAYS`
+
+Pengaturan storage, pesan, pembayaran, dan AI opsional tersedia pada template. Aktifkan hanya integrasi yang dibutuhkan deployment.
+
+## Setup database
+
+Migrasi ada di drizzle/. Sandbox juga membutuhkan kolom penjadwalan yang sudah dideklarasikan pada schema aktif tetapi belum tercakup migrasi awal. Tinjau kesesuaian schema sebelum instalasi baru.
 
 ```bash
 npm run db:migrate
 ```
 
-`npm run db:seed` mengisi data awal. Tinjau data dan akun yang dibuat sebelum menjalankannya. `npm run db:reset` menjalankan migrasi dan seeder; gunakan hanya pada database uji yang boleh diubah.
+Buat pengguna demo melalui alur pendaftaran/seeder/provisioning yang tersedia dan periksa perannya. Jangan memakai data produksi untuk screenshot atau menjalankan reset/fresh seeder pada database produksi berisi data.
 
 ## Menjalankan aplikasi
 
@@ -64,35 +95,47 @@ npm run db:migrate
 npm run dev
 ```
 
-Alamat lokal bawaan tersedia pada output Vite. Skrip development membaca `.env`.
+Gunakan alamat lokal yang dicetak server development. Login dengan akun yang dibuat di lingkungan uji untuk membuka halaman yang dilindungi.
 
-## Testing dan build
+## Testing dan verifikasi
 
 ```bash
 npm run check
 npm run build
 ```
 
-Skrip `test` tidak tercantum di manifest. Pemeriksaan dokumentasi sesi ini mencakup halaman login; login berhasil, akses Owner/User, migrasi, dan transaksi tugas belum diuji ulang. Lihat [verifikasi preview](docs/VERIFICATION.md).
+Perintah di atas adalah pemeriksaan yang tersedia, bukan klaim bahwa semuanya lulus. Gunakan database pengujian terisolasi. Hasil preview aktual, blocker runtime, dan pemeriksaan yang dijalankan pada sesi ini dicatat dalam dokumen verifikasi.
 
 ## Deployment
 
-Adapter Cloudflare diaktifkan dalam `vite.config.ts`; konfigurasi target tersedia pada `wrangler.jsonc`. Manifest juga memuat adapter Node.js, tetapi keberadaan dependency tersebut tidak berarti kedua target aktif bersamaan. Jalankan `npm run build`, atur secrets di hosting, lalu uji registrasi, sesi, serta hak akses pada staging sebelum deployment. Jangan menerbitkan `.env` atau memasukkan kredensial ke konfigurasi yang dilacak Git.
+Build aplikasi dan gunakan adapter/konfigurasi deployment yang tersedia di repositori. Atur environment pada hosting, lindungi secret, aktifkan HTTPS, serta uji autentikasi, akses data, dan integrasi di staging sebelum produksi.
+
+Adapter Cloudflare aktif dikonfigurasi pada vite.config.ts; dependency adapter Node tidak berarti kedua target deployment aktif.
 
 ## Troubleshooting
 
-- Jika proses development gagal membaca `.env`, salin `.env.example` dan isi variabel yang dibutuhkan.
-- Jika koneksi database gagal, periksa `DATABASE_URL`, konfigurasi TLS, dan ketersediaan database uji.
-- Jika halaman login tampil tetapi fitur tugas gagal, periksa migrasi dan sesi. Preview login tidak menguji kueri tugas.
-- Jika `npm run check` gagal, periksa diagnostik yang muncul sebelum deployment.
+- Driver database tidak ditemukan: cocokkan ekstensi/driver dengan konfigurasi koneksi dan lingkungan testing.
 
-## Lisensi dan dukungan
+- Tabel/kolom tidak ditemukan: periksa kesesuaian migrasi dengan schema aktif pada database demo kosong.
 
-Ketentuan komersial pada [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) masih berstatus `PENDING OWNER APPROVAL`. Pertahankan atribusi pada [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Login tampil tetapi dashboard gagal: periksa akun, peran, sesi, konfigurasi tenant, dan akses database.
 
-Velora ID, Your Digital Solution Partner, Bandung, Indonesia.
+- Gambar atau CSS tidak termuat: periksa build, public/storage, sumber aset, dan konektivitas CDN.
+
+## Lisensi dan atribusi
+
+[COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) memuat ketentuan komersial draft dengan status PENDING OWNER APPROVAL. Pertahankan lisensi open-source yang berlaku dan atribusi dalam [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Nama produk dan logo pihak ketiga tetap milik pemegangnya. Harga komersial dan persetujuan marketing masih tertunda; dokumentasi ini bukan sertifikasi hukum atau keamanan.
+
+## Dukungan
+
+Velora ID, Bandung, Indonesia.
 
 - Website: https://ve-lora.my.id
+
 - GitHub: https://github.com/velora-1d
-- WhatsApp: 085117776596
+
+- WhatsApp: https://wa.me/6285117776596
+
 - Email: velora648@gmail.com
